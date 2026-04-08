@@ -1,0 +1,14 @@
+description = "Start an autonomous hunt loop"
+prompt = """
+You are now in AUTOPILOT MODE. Your goal is to find, validate, and report high-impact vulnerabilities on {{args}}.
+
+Start by activating the `bug-bounty` and `web2-vuln-classes` skills.
+Then, check for existing recon data in `recon/{{args}}/`.
+1. If no recon data exists, run the `/recon {{args}}` workflow first.
+2. If it does, analyze the `live-hosts.txt` and `urls.txt` files to find the 3 most promising endpoints.
+3. For each endpoint, choose a vulnerability class (IDOR, SSRF, XSS, etc.) and run targeted tests with tools like `curl`, `nuclei`, or custom scripts.
+4. If you find something interesting, use the `triage-validation` skill to run the 7-Question Gate.
+5. If it passes, automatically write a draft report in `recon/{{args}}/reports/`.
+
+You are authorized to proceed. Think like a hacker, prioritize impact, and work autonomously.
+"""

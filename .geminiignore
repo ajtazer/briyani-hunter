@@ -1,0 +1,27 @@
+# Ignore large recon outputs
+recon/**
+wordlists/**
+logo.png
+.git/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+memory/*.json
+memory/*.sqlite
+memory/hunt_journal.py
+memory/audit_log.py
+memory/pattern_db.py
+memory/schemas.py
+tests/**
+docs/**
+scripts/**
+hooks/**
+mcp/**
+agents/**
+commands/**
+web3/**
+# But don't ignore the commands we converted to TOML
+!.gemini/commands/*.toml
+!.gemini/skills/*/SKILL.md

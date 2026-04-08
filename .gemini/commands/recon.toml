@@ -1,0 +1,13 @@
+description = "Run full recon pipeline on a target"
+prompt = """
+You are now in RECON MODE. Your goal is to map the attack surface of {{args}}.
+
+Follow these steps exactly:
+1. **Subdomains:** Use `subfinder -d {{args}} -silent` and `assetfinder --subs-only {{args}}` to find subdomains. Save to `recon/{{args}}/subdomains.txt`.
+2. **Live Hosts:** Use `dnsx` and `httpx -silent -status-code -title -tech-detect` to find live web targets. Save to `recon/{{args}}/live-hosts.txt`.
+3. **Crawling:** Use `katana -d 3 -jc -kf all -silent` on the live hosts to find URLs. Save to `recon/{{args}}/urls.txt`.
+4. **Classification:** Grep the URLs for interesting parameters (IDOR, SSRF, SQLi) and save them to candidate files in the same directory.
+5. **Nuclei:** Run a quick `nuclei -l recon/{{args}}/live-hosts.txt -severity medium,high,critical` scan.
+
+Start by creating the directory `recon/{{args}}` and then execute the first step. Keep me updated on progress.
+"""
